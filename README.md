@@ -1,34 +1,42 @@
-# Port Scanner
+# Scam/Phishing Link Tracker
 
-A simple multi-threaded TCP port scanner built in Python, runs on Termux.
+An OSINT-based CLI tool that analyzes suspicious links and gives a heuristic risk score before you click.
 
 ## Features
-- Multi-threaded scanning for speed (100 threads)
-- Colored terminal output
-- Common service name detection (SSH, HTTP, FTP, etc.)
-- Custom port range input
+- WHOIS lookup — flags recently registered domains (common with scam sites)
+- DNS resolution check
+- Suspicious keyword detection (phishing-style terms)
+- Gambling-related keyword detection (common in Filipino scam messages)
+- Suspicious TLD detection (.xyz, .vip, .win, .click, etc.)
+- Brand impersonation detection
+- Typosquatting pattern detection (excessive hyphens/subdomains)
+- Risk score (0-100) with LOW / MEDIUM / HIGH rating
 
 ## Usage
 ```
-python3 portscan.py
+python3 scam_tracker.py
 ```
-Enter a target (IP or hostname) and port range when prompted.
+Enter a URL or domain when prompted.
 
 ## Example
 ```
-Target (IP or hostname): scanme.nmap.org
-Port range (e.g. 1-1024) [default: 1-1024]:
+Enter URL or domain to analyze: 7788eg.vip/?id=276355562
 
-[OPEN]  Port 22     SSH
-[OPEN]  Port 53     DNS
-[OPEN]  Port 80     HTTP
+Domain created: 2026-03-09 (143 days ago)
 
-=== Scan Complete ===
-Open ports found: 3
+=== RISK ASSESSMENT ===
+Risk Score: 47/100
+Risk Level: MEDIUM RISK
+
+Red flags detected:
+  [!] Gambling-related terms found: vip
+  [!] Domain uses a TLD commonly abused for scams
+  [!] Domain is fairly new (143 days old)
 ```
-
-## ⚠️ Disclaimer
-For educational and authorized testing purposes only. Only scan systems you own or have explicit permission to test (e.g. `scanme.nmap.org`, an official Nmap test target). Unauthorized scanning of networks/devices you don't own may be illegal.
 
 ## Requirements
 - Python 3
+- `whois` package (`pkg install whois` on Termux)
+
+## ⚠️ Disclaimer
+This is a heuristic tool, not definitive proof of a scam. Always verify through official channels before entering credentials or payment information. For educational and defensive/OSINT purposes only.
